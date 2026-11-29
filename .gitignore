@@ -78,3 +78,12 @@ override.tf.json
 # Ignore CLI configuration files
 .terraformrc
 terraform.rc
+
+# Local Claude Code settings and secrets
+.claude/settings.local.json
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log

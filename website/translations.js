@@ -1460,12 +1460,29 @@ const TRANSLATIONS = {
 
 // ===== Shared i18n Functions =====
 
+// localStorage can throw (private mode, blocked storage); the language switch must still work then.
+function readSavedLanguage() {
+  try {
+    return window.localStorage.getItem('fewo-lang');
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveLanguage(lang) {
+  try {
+    window.localStorage.setItem('fewo-lang', lang);
+  } catch (e) {
+    // Ignore: the language falls back to German on the next visit.
+  }
+}
+
 function setLanguage(lang) {
   var t = TRANSLATIONS[lang];
   if (!t) return;
 
   document.documentElement.lang = lang;
-  localStorage.setItem('fewo-lang', lang);
+  saveLanguage(lang);
 
   // Update toggle buttons
   var otherFlag = lang === 'de' ? '\uD83C\uDDEC\uD83C\uDDE7' : '\uD83C\uDDE9\uD83C\uDDEA';
@@ -1532,7 +1549,7 @@ function setLanguage(lang) {
 }
 
 function initLanguage() {
-  var savedLang = localStorage.getItem('fewo-lang') || 'de';
+  var savedLang = readSavedLanguage() || 'de';
   if (savedLang !== 'de') {
     setLanguage(savedLang);
   }

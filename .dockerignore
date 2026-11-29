@@ -1,0 +1,5 @@
+# Only the static site is needed in the image (see Dockerfile).
+# Everything else (git metadata, CI config, docs, local pictures, IDE files) stays out of the build context.
+*
+!website/
+**/.DS_Store

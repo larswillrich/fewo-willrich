@@ -15,12 +15,29 @@
     gtag('config', GA_ID, { anonymize_ip: true });
   }
 
+  // localStorage can throw (private mode, blocked storage). Fall back to "no value".
+  function storageGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function storageSet(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (e) {
+      // Ignore: the banner simply shows again on the next visit.
+    }
+  }
+
   function getConsent() {
-    return localStorage.getItem('cookie-consent');
+    return storageGet('cookie-consent');
   }
 
   function setConsent(value) {
-    localStorage.setItem('cookie-consent', value);
+    storageSet('cookie-consent', value);
   }
 
   function hideBanner() {
@@ -28,8 +45,9 @@
     if (banner) banner.remove();
   }
 
+  // Same key as the language switcher in translations.js ('fewo-lang').
   function getLang() {
-    return localStorage.getItem('preferredLanguage') || 'de';
+    return storageGet('fewo-lang') || 'de';
   }
 
   function getPrivacyPath() {
