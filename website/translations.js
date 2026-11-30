@@ -1458,6 +1458,32 @@ const TRANSLATIONS = {
   }
 };
 
+// ===== Erlebnis-Ebene (erlebnis.js) =====
+Object.assign(TRANSLATIONS.de, {
+  "season.spring": "Fr\u00FChling", "season.summer": "Sommer", "season.autumn": "Herbst", "season.winter": "Winter",
+  "season.switch": "Jahreszeit wechseln",
+  "fireflies.hint": "Klicken f\u00FCr Funken",
+  "map.label": "Rund ums Haus",
+  "map.title": "Wohin geht\u2019s heute?",
+  "map.hint": "Fahren Sie mit der Maus \u00FCber einen Ort auf der Karte \u2013 die Route vom Haus zeichnet sich ein. Ein Klick f\u00FChrt zu allen Details.",
+  "map.note": "Schematische Karte, Entfernungen wie in den Beschreibungen.",
+  "map.home": "FeWo Willrich",
+  "map.open": "Mehr erfahren",
+  "map.aria": "Karte der Ausflugsziele rund um das Haus"
+});
+Object.assign(TRANSLATIONS.en, {
+  "season.spring": "Spring", "season.summer": "Summer", "season.autumn": "Autumn", "season.winter": "Winter",
+  "season.switch": "Change season",
+  "fireflies.hint": "Click for sparks",
+  "map.label": "Around the house",
+  "map.title": "Where to today?",
+  "map.hint": "Hover over a place on the map \u2013 the route from the house draws itself. A click leads to all details.",
+  "map.note": "Schematic map, distances as in the descriptions.",
+  "map.home": "FeWo Willrich",
+  "map.open": "Learn more",
+  "map.aria": "Map of the destinations around the house"
+});
+
 // ===== Shared i18n Functions =====
 
 // localStorage can throw (private mode, blocked storage); the language switch must still work then.
